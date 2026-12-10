@@ -15,11 +15,13 @@ def main():
     try:
         while True:
             try:
-                #########################################
-                pass # REMOVE THIS LINE
-                ####### IMPLEMENT YOUR CODE HERE ########
+                gate.update_gate()
+                gate.close_gate_override()
+                if gate.gate_open:
+                    print(f"Gate status: Open")
+                else:
+                    print(f"Gate status: Closed")
 
-                #########################################
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
