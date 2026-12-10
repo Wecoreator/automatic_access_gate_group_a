@@ -7,9 +7,9 @@ from automatic_access_gate_error import AutomaticAccessGateError
 
 class AutomaticAccessGate:
 
-    PIN_PIR = 12
-    PIN_SERVO = 13
-    PIN_BTN = 14
+    PIN_PIR = 29
+    PIN_SERVO = 12
+    PIN_BTN = 36
     gate_angle = 0.0
     gate_open = False
 
@@ -55,6 +55,8 @@ class AutomaticAccessGate:
             self.set_gate_angle(0.0)
 
     def close_gate_override(self) -> None:
+        print("Button:", GPIO.input(self.PIN_BTN))
+
         value = GPIO.input(self.PIN_BTN)
         if value == GPIO.HIGH:
             self.set_gate_angle(0.0)
