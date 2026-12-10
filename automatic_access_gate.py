@@ -8,10 +8,16 @@ from automatic_access_gate_error import AutomaticAccessGateError
 class AutomaticAccessGate:
 
     PIN_PIR = 12
+    PIN_SERVO = 13
+    gate_angle = 0.0
+    gate_open = False
 
     def __init__(self):
         GPIO.setmode(GPIO.BOARD)
         GPIO.setup(self.PIN_PIR, GPIO.IN)
+        GPIO.setup(self.PIN_SERVO, GPIO.OUT)
+        self.servo = GPIO.PWM(self.PIN_SERVO, 50)
+        self.servo.start(0.0)
 
     def is_person_detected(self) -> bool:
         value = GPIO.input(self.PIN_PIR)
@@ -23,7 +29,21 @@ class AutomaticAccessGate:
             raise AutomaticAccessGateError
 
     def set_gate_angle(self, angle: float) -> None:
-        pass
+        if isinstance(angle, (int, float)) and not isinstance(angle, bool):
+            if not 0.0 <= angle <= 180.0:
+                raise AutomaticAccessGateError
+
+            duty_cycle = 5 + (angle / 180.0) * 5
+            self.servo.ChangeDutyCycle(duty_cycle)
+            self.gate_angle = angle
+
+            if angle > 0.0:
+                self.gate_open = True
+            else:
+                self.gate_open = False
+
+        else:
+            raise AutomaticAccessGateError
 
     def update_gate(self) -> None:
         pass
@@ -32,4 +52,5 @@ class AutomaticAccessGate:
         pass
 
     def cleanup(self) -> None:
+        self.servo.stop()
         GPIO.cleanup()
