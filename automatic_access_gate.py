@@ -46,7 +46,10 @@ class AutomaticAccessGate:
             raise AutomaticAccessGateError
 
     def update_gate(self) -> None:
-        pass
+        if self.is_person_detected():
+            self.set_gate_angle(90.0)
+        else:
+            self.set_gate_angle(0.0)
 
     def close_gate_override(self) -> None:
         pass
